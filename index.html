@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0F4C45" />
+  <meta name="theme-color" content="#2E2A8C" />
   <title>Bespoke Notes — Luxury Journal & Vault</title>
   <style>
     :root {
@@ -12,15 +12,15 @@
       --gold: #C5A059;
       --gold-light: #E2C98A;
       --gold-dark: #9B7834;
-      --emerald: #0F4C45;
-      --emerald-light: #1A6B62;
-      --emerald-soft: rgba(15, 76, 69, 0.08);
+      --emerald: #2E2A8C;
+      --emerald-light: #423DAE;
+      --emerald-soft: rgba(46,42,140, 0.08);
       --text-main: #1C1B18;
       --text-muted: #666156;
       --border: rgba(197, 160, 89, 0.34);
-      --shadow: 0 12px 32px rgba(15, 76, 69, 0.07), 0 2px 8px rgba(197, 160, 89, 0.12);
+      --shadow: 0 12px 32px rgba(46,42,140, 0.07), 0 2px 8px rgba(197, 160, 89, 0.12);
       --radius: 18px;
-      --easy: #1F7A5C;
+      --easy: #423DAE;
       --medium: #C58C2A;
       --hard: #9E2A2B;
     }
@@ -52,7 +52,7 @@
       animation: floatOrb 18s ease-in-out infinite alternate;
     }
     .orb-1 { width: 360px; height: 360px; background: radial-gradient(circle, rgba(197,160,89,0.38), transparent 70%); top: -80px; left: -60px; }
-    .orb-2 { width: 420px; height: 420px; background: radial-gradient(circle, rgba(15,76,69,0.22), transparent 70%); bottom: -100px; right: -80px; animation-delay: -6s; }
+    .orb-2 { width: 420px; height: 420px; background: radial-gradient(circle, rgba(46,42,140,0.22), transparent 70%); bottom: -100px; right: -80px; animation-delay: -6s; }
     .orb-3 { width: 280px; height: 280px; background: radial-gradient(circle, rgba(226,201,138,0.32), transparent 70%); top: 40%; left: 50%; animation-delay: -12s; }
     @keyframes floatOrb {
       0% { transform: translate(0, 0) scale(1); }
@@ -104,7 +104,7 @@
     .nav-pill.active, .nav-pill:hover { background: var(--emerald); color: #fff; border-color: var(--emerald); }
 
     .motivation-banner {
-      background: linear-gradient(135deg, #0F4C45 0%, #155E55 60%, #1F6F64 100%);
+      background: linear-gradient(135deg, #2E2A8C 0%, #423DAE 60%, #423DAE 100%);
       color: #FAF8F5;
       border: 1px solid var(--gold);
     }
@@ -152,7 +152,7 @@
     }
     input:focus, textarea:focus, select:focus {
       border-color: var(--emerald);
-      box-shadow: 0 0 0 3px rgba(15, 76, 69, 0.1);
+      box-shadow: 0 0 0 3px rgba(46,42,140, 0.1);
     }
     textarea { min-height: 92px; resize: vertical; }
     .composer-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
@@ -183,7 +183,7 @@
     .note-card {
       background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 14px;
       display: flex; flex-direction: column; gap: 8px;
-      box-shadow: 0 6px 18px rgba(15, 76, 69, 0.05);
+      box-shadow: 0 6px 18px rgba(46,42,140, 0.05);
       animation: fadeUp 0.3s ease both;
     }
     .note-card.pinned { border: 1.5px solid var(--gold); background: linear-gradient(180deg, #FFFCF4 0%, #FFFFFF 100%); }
@@ -213,6 +213,11 @@
     }
     .toast.show { transform: translateX(-50%) translateY(0); }
   </style>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after, *::placeholder { font-family: "Cinzel Decorative", Georgia, serif !important; }
+    .script-box { font-family: monospace !important; }
+  </style>
 </head>
 <body>
   <div class="ambient-bg"><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div></div>
@@ -223,13 +228,6 @@
         <h1>Bespoke Notes</h1>
         <p>Luxury Journal &amp; Vault</p>
       </div>
-      <nav class="nav-links">
-        <a class="nav-pill" href="hub.html">Master Hub</a>
-        <a class="nav-pill" href="index.html">Savings</a>
-        <a class="nav-pill" href="todo.html">To-Do</a>
-        <a class="nav-pill active" href="notes.html">Notes</a>
-        <a class="nav-pill" href="rupee-rush.html">Rupee Rush</a>
-      </nav>
     </header>
 
     <section class="card motivation-banner">
@@ -348,11 +346,13 @@
     function render() {
       const total = state.notes.length;
       const pinned = state.notes.filter(n => n.pinned).length;
-      const pct = Math.min(100, Math.round((total / 30) * 100));
+      const monthKey = t => { const d = new Date(t); return d.getFullYear() + '-' + d.getMonth(); };
+      const thisMonth = state.notes.filter(n => monthKey(n.createdAt) === monthKey(Date.now())).length;
+      const pct = Math.min(100, Math.round((thisMonth / 30) * 100));
 
       $('statTotal').textContent = total;
       $('statPinned').textContent = pinned;
-      $('statGoal').textContent = `${Math.min(total, 30)} / 30`;
+      $('statGoal').textContent = `${Math.min(thisMonth, 30)} / 30`;
       $('progressLabel').textContent = `${pct}%`;
       $('progressBar').style.width = `${pct}%`;
 
@@ -475,7 +475,7 @@
             items: state.notes.map(n => ({
               id: n.id, title: n.title, category: n.category,
               pinned: n.pinned, body: n.body,
-              updatedDate: new Date(n.updatedAt).toISOString().slice(0, 10)
+              updatedDate: new Date(n.updatedAt - new Date(n.updatedAt).getTimezoneOffset() * 60000).toISOString().slice(0, 10)
             }))
           })
         });
@@ -488,7 +488,7 @@
 
     $('copySheetsBtn').addEventListener('click', async () => {
       const rows = [['Date', 'Title', 'Category', 'Pinned', 'Content']];
-      state.notes.forEach(n => rows.push([new Date(n.updatedAt).toISOString().slice(0, 10), n.title.replace(/\t|\n/g, ' '), categoryLabel(n.category), n.pinned ? 'Yes' : 'No', n.body.replace(/\t|\n/g, ' ')]));
+      state.notes.forEach(n => rows.push([new Date(n.updatedAt - new Date(n.updatedAt).getTimezoneOffset() * 60000).toISOString().slice(0, 10), n.title.replace(/\t|\n/g, ' '), categoryLabel(n.category), n.pinned ? 'Yes' : 'No', n.body.replace(/\t|\n/g, ' ')]));
       try { await navigator.clipboard.writeText(rows.map(r => r.join('\t')).join('\n')); showToast('Copied for Google Sheets!'); }
       catch (e) { showToast('Copy failed — use Export CSV'); }
     });
@@ -496,7 +496,7 @@
     $('exportCsvBtn').addEventListener('click', () => {
       const esc = v => `"${String(v).replace(/"/g, '""')}"`;
       const rows = [['Date', 'Title', 'Category', 'Pinned', 'Content']];
-      state.notes.forEach(n => rows.push([new Date(n.updatedAt).toISOString().slice(0, 10), n.title, categoryLabel(n.category), n.pinned ? 'Yes' : 'No', n.body]));
+      state.notes.forEach(n => rows.push([new Date(n.updatedAt - new Date(n.updatedAt).getTimezoneOffset() * 60000).toISOString().slice(0, 10), n.title, categoryLabel(n.category), n.pinned ? 'Yes' : 'No', n.body]));
       downloadFile(rows.map(r => r.map(esc).join(',')).join('\n'), 'bespoke-notes.csv', 'text/csv');
       showToast('CSV exported!');
     });
@@ -512,7 +512,7 @@
       reader.onload = ev => {
         try {
           const parsed = JSON.parse(ev.target.result);
-          if (Array.isArray(parsed.notes)) { state.notes = parsed.notes; saveState(); render(); showToast('Backup restored!'); }
+          if (Array.isArray(parsed.notes) && parsed.notes.every(n => n && typeof n.title === 'string' && typeof n.body === 'string' && ['idea', 'finance', 'priority'].includes(n.category) && /^[\w-]+$/.test(n.id))) { state.notes = parsed.notes; saveState(); render(); showToast('Backup restored!'); }
           else showToast('Invalid JSON format');
         } catch (err) { showToast('Error reading file'); }
       };
